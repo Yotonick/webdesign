@@ -2,7 +2,7 @@
    Лабораторные работы № 8–9. Дополнительное задание
    Сайт-визитка: меню навигации, бургер-меню для телефонов,
    обработчики на кнопках страницы.
-   Лаб. 9: форма обратной связи → getform.io (в конце файла)
+   Лаб. 9: форма обратной связи → Forminit (в конце файла)
    ============================================================ */
 
 const header = document.getElementById("siteHeader");
@@ -128,11 +128,11 @@ copyEmailBtn.addEventListener("click", function () {
 
 
 /* ============================================================
-   Лаб. 9 — форма обратной связи, отправка в getform.io
+   Лаб. 9 — форма обратной связи, отправка в Forminit (getform)
    ============================================================ */
 
-// Адрес формы из личного кабинета getform.io (Forms → ваша форма → Endpoint)
-const GETFORM_ENDPOINT = "https://getform.io/f/ВАШ_ID_ФОРМЫ";
+// Адрес формы из личного кабинета Forminit (ранее Getform)
+const FORM_ENDPOINT = "https://forminit.com/f/150ahtmd4vs";
 
 const feedbackForm = document.getElementById("feedbackForm");
 const feedbackSubmit = document.getElementById("feedbackSubmit");
@@ -168,7 +168,7 @@ function validateForm() {
         setError(fbEmail, "fbEmailError", "");
     }
 
-    if (!feedbackForm.querySelector('input[name="rating"]:checked')) {
+    if (!feedbackForm.querySelector('input[name="fi-rating-rating"]:checked')) {
         setError(null, "fbRatingError", "Поставьте оценку");
         valid = false;
     } else {
@@ -193,7 +193,7 @@ function validateForm() {
     });
 });
 
-feedbackForm.querySelectorAll('input[name="rating"]').forEach(function (star) {
+feedbackForm.querySelectorAll('input[name="fi-rating-rating"]').forEach(function (star) {
     star.addEventListener("change", function () {
         setError(null, "fbRatingError", "");
     });
@@ -216,21 +216,32 @@ async function sendFeedback(event) {
     }
 
     const formData = new FormData(feedbackForm);
-    formData.append("page", location.href);
+    formData.append("fi-text-page", location.href);   // с какой страницы отзыв
+
+    // Пустой e-mail не отправляем: сервис проверяет формат адреса
+    if (fbEmail.value.trim() === "") {
+        formData.delete("fi-sender-email");
+    }
 
     feedbackSubmit.disabled = true;
     feedbackSubmit.textContent = "Отправка...";
     setStatus("");
 
     try {
-        const response = await fetch(GETFORM_ENDPOINT, {
+        const response = await fetch(FORM_ENDPOINT, {
             method: "POST",
             body: formData,
             headers: { "Accept": "application/json" }
         });
 
         if (!response.ok) {
-            throw new Error("сервер ответил " + response.status);
+            // Сервис присылает причину ошибки в JSON: { error, message }
+            let reason = "сервер ответил " + response.status;
+            try {
+                const data = await response.json();
+                if (data.message) reason = data.message;
+            } catch (e) { /* ответ не JSON */ }
+            throw new Error(reason);
         }
 
         feedbackForm.reset();

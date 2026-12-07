@@ -293,7 +293,8 @@
         </div>
     </section>
 
-    <!-- Лаб. 9: форма обратной связи (отправка в getform.io через fetch) -->
+    <!-- Лаб. 9: форма обратной связи (отправка в сервис форм Forminit через fetch).
+         Имена полей по правилам сервиса: fi-{тип блока}-{имя} -->
     <section class="feedback" id="feedback">
         <div class="section__inner">
             <header class="section__head">
@@ -307,14 +308,14 @@
             <form class="feedback__form" id="feedbackForm" novalidate>
                 <div class="field">
                     <label class="field__label" for="fbName">Имя *</label>
-                    <input class="field__input" id="fbName" name="name" type="text"
+                    <input class="field__input" id="fbName" name="fi-sender-fullName" type="text"
                            placeholder="Как вас зовут?" required maxlength="60">
                     <span class="field__error" id="fbNameError"></span>
                 </div>
 
                 <div class="field">
                     <label class="field__label" for="fbEmail">E-mail</label>
-                    <input class="field__input" id="fbEmail" name="email" type="email"
+                    <input class="field__input" id="fbEmail" name="fi-sender-email" type="email"
                            placeholder="Необязательно">
                     <span class="field__error" id="fbEmailError"></span>
                 </div>
@@ -322,18 +323,18 @@
                 <fieldset class="field field--full rating">
                     <legend class="field__label">Оценка сайта *</legend>
                     <div class="rating__stars">
-                        <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="Отлично">★</label>
-                        <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="Хорошо">★</label>
-                        <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="Нормально">★</label>
-                        <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="Плохо">★</label>
-                        <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="Ужасно">★</label>
+                        <input type="radio" id="star5" name="fi-rating-rating" value="5"><label for="star5" title="Отлично">★</label>
+                        <input type="radio" id="star4" name="fi-rating-rating" value="4"><label for="star4" title="Хорошо">★</label>
+                        <input type="radio" id="star3" name="fi-rating-rating" value="3"><label for="star3" title="Нормально">★</label>
+                        <input type="radio" id="star2" name="fi-rating-rating" value="2"><label for="star2" title="Плохо">★</label>
+                        <input type="radio" id="star1" name="fi-rating-rating" value="1"><label for="star1" title="Ужасно">★</label>
                     </div>
                     <span class="field__error" id="fbRatingError"></span>
                 </fieldset>
 
                 <div class="field field--full">
                     <label class="field__label" for="fbMessage">Отзыв *</label>
-                    <textarea class="field__input" id="fbMessage" name="message" rows="5"
+                    <textarea class="field__input" id="fbMessage" name="fi-text-message" rows="5"
                               placeholder="Что понравилось, что улучшить?" required maxlength="1000"></textarea>
                     <span class="field__error" id="fbMessageError"></span>
                 </div>
