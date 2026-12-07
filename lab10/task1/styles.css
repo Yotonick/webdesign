@@ -1,0 +1,125 @@
+/* Лабораторная работа № 10. Работа с jQuery */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 30px 15px;
+    color: #333;
+}
+
+.page {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.task-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #337ab7;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+h1,
+h2 {
+    margin: 0 0 15px;
+    color: #333;
+}
+
+/* ---------- Задание 1 ---------- */
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px;
+}
+
+#todoList li {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background: #f9f9f9;
+    transition: background-color 0.3s ease;
+}
+
+#todoList li.new-item {
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #5cb85c;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+/* ---------- Задание 2 ---------- */
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #337ab7;
+}
+
+/* Красная рамка у пустого поля «Имя» — класс ставит jQuery */
+input.invalid {
+    border: 2px solid #d9534f;
+    background-color: #fff5f5;
+}
+
+.error-text {
+    display: none;
+    font-size: 13px;
+    color: #d9534f;
+}
+
+#loginForm button {
+    margin-top: 12px;
+}
+
+.greeting {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #dff0d8;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    color: #3c763d;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}

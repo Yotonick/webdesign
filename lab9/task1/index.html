@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаб. 9 — Асинхронный JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page">
+        <h1>Асинхронный JavaScript</h1>
+        <p class="hint">Результаты выводятся на страницу и в консоль (F12 → Console).</p>
+
+        <!-- Задание 1: три асинхронные функции, запуск по очереди через await -->
+        <section class="card">
+            <h2>1. Последовательные задачи <span class="score">4 балла</span></h2>
+            <p>Три функции имитируют загрузку данных. Каждая ждёт завершения предыдущей (<code>await</code>).</p>
+            <button id="runTasksBtn">Запустить задачи</button>
+            <ul class="log" id="tasksLog"></ul>
+        </section>
+
+        <!-- Задание 2: fetch к JSONPlaceholder -->
+        <section class="card">
+            <h2>2. Посты с JSONPlaceholder <span class="score">2 балла</span></h2>
+            <p>Запрос к <code>jsonplaceholder.typicode.com/posts</code>, заголовки выводятся в консоль.</p>
+            <button id="loadPostsBtn">Загрузить посты</button>
+            <p class="status" id="postsStatus"></p>
+            <ol class="posts" id="postsList"></ol>
+        </section>
+
+        <!-- Задание 3: fetch курсов валют Беларусбанка -->
+        <section class="card">
+            <h2>3. Курсы валют Беларусбанка <span class="score">3 балла</span></h2>
+            <p>Запрос к API Беларусбанка: курсы покупки и продажи в отделениях выбранного города.</p>
+            <div class="controls">
+                <select id="citySelect">
+                    <option>Минск</option>
+                    <option>Брест</option>
+                    <option>Витебск</option>
+                    <option>Гомель</option>
+                    <option>Гродно</option>
+                    <option>Могилев</option>
+                    <option>Бобруйск</option>
+                </select>
+                <button id="loadRatesBtn">Получить курсы</button>
+            </div>
+            <p class="status" id="ratesStatus"></p>
+            <div class="table-wrap">
+                <table id="ratesTable" hidden>
+                    <thead>
+                        <tr>
+                            <th>Адрес отделения</th>
+                            <th>USD покупка / продажа</th>
+                            <th>EUR покупка / продажа</th>
+                            <th>RUB (100) покупка / продажа</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

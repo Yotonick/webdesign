@@ -1,0 +1,238 @@
+/* ============================================================
+   Лабораторная работа № 11. Дополнительное задание
+   Свои стили поверх Bootstrap: фирменные цвета визитки,
+   шрифт Manrope и оформление слайдов карусели
+   ============================================================ */
+
+/* Переопределяем переменные Bootstrap — цвета как на сайте-визитке */
+:root,
+[data-bs-theme="light"] {
+    --bs-font-sans-serif: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --bs-primary: #2f6fec;
+    --bs-primary-rgb: 47, 111, 236;
+    --bs-link-color: #2f6fec;
+    --bs-link-color-rgb: 47, 111, 236;
+    --accent: #4f8cff;
+    --accent-2: #22d3ee;
+    --alt-bg: #eef3fc;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #060a13;
+    --bs-body-bg-rgb: 6, 10, 19;
+    --bs-secondary-bg: #111b2e;
+    --bs-tertiary-bg: #0c1526;
+    --bs-border-color: rgba(148, 163, 184, 0.18);
+    --bs-primary: #4f8cff;
+    --bs-primary-rgb: 79, 140, 255;
+    --bs-link-color: #6ea1ff;
+    --bs-link-color-rgb: 110, 161, 255;
+    --alt-bg: #0c1526;
+}
+
+/* Кнопки primary в цветах визитки */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #3a78ee;
+    --bs-btn-hover-border-color: #3a78ee;
+    --bs-btn-active-bg: #2d66d6;
+    --bs-btn-active-border-color: #2d66d6;
+    font-weight: 700;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-active-bg: var(--bs-primary);
+    --bs-btn-active-border-color: var(--bs-primary);
+}
+
+.text-bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.progress-bar {
+    background-color: var(--bs-primary);
+}
+
+/* В светлой теме «светлая» обводка не видна — делаем её тёмной */
+[data-bs-theme="light"] .btn-outline-light {
+    --bs-btn-color: #212529;
+    --bs-btn-border-color: #adb5bd;
+    --bs-btn-hover-bg: #212529;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-border-color: #212529;
+}
+
+html {
+    scroll-padding-top: 72px;   /* якоря не прячутся под липким меню */
+}
+
+/* ---------- Меню ---------- */
+.site-nav {
+    background: rgba(var(--bs-body-bg-rgb), 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* ---------- Шапка ---------- */
+.hero {
+    background:
+        radial-gradient(700px 400px at 85% 0%, rgba(79, 140, 255, 0.18), transparent 65%),
+        radial-gradient(500px 360px at 0% 100%, rgba(34, 211, 238, 0.12), transparent 60%);
+}
+
+.text-gradient {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stats-card {
+    background: rgba(var(--bs-body-color-rgb), 0.03);
+}
+
+.section-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.section-alt {
+    background: var(--alt-bg);
+}
+
+/* ---------- Карусель ---------- */
+.works-carousel {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: var(--bs-tertiary-bg);
+}
+
+.slide__media {
+    height: 100%;
+    background: #0b1424;
+}
+
+/* Все скриншоты одной высоты; виден левый верхний угол страницы,
+   где у сайтов заголовок и начало контента */
+.slide__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    max-height: 440px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.slide__body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 2.5rem 3.5rem 3.5rem 2.5rem;
+}
+
+/* Индикаторы — внизу текстовой части */
+.works-carousel .carousel-indicators {
+    margin-bottom: 1.1rem;
+}
+
+.works-carousel .carousel-indicators [data-bs-target] {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--bs-body-color);
+}
+
+/* Стрелки поверх картинки: тёмные круги, чтобы были видны на любом фоне */
+.works-carousel .carousel-control-prev,
+.works-carousel .carousel-control-next {
+    width: 56px;
+    opacity: 1;
+}
+
+.works-carousel .carousel-control-prev-icon,
+.works-carousel .carousel-control-next-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.55);
+    background-size: 45%;
+    border-radius: 50%;
+}
+
+@media (min-width: 992px) {
+    .slide__img {
+        max-height: none;
+        height: 440px;
+    }
+
+    /* На десктопе стрелки и индикаторы не перекрывают текст:
+       правая стрелка уходит в правый край, индикаторы — под текст */
+    .works-carousel .carousel-indicators {
+        left: calc(58.333% + 1rem);
+        right: 1rem;
+        margin: 0 0 1.1rem;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .slide__body {
+        padding: 1.75rem 1.5rem 3.5rem;
+    }
+
+    /* На планшетах и телефонах стрелки — по краям картинки */
+    .works-carousel .carousel-control-prev,
+    .works-carousel .carousel-control-next {
+        bottom: auto;
+        height: 260px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .slide__body h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ---------- Карточки ---------- */
+.lab-card {
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.lab-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--bs-primary-rgb), 0.55);
+    box-shadow: 0 18px 40px -24px rgba(var(--bs-primary-rgb), 0.8);
+}
+
+.lab-card .card-img-top {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: left top;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* ---------- Форма ---------- */
+#contactForm {
+    border-radius: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-card,
+    .lab-card:hover {
+        transition: none;
+        transform: none;
+    }
+}

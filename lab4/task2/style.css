@@ -1,0 +1,335 @@
+/* ============================================================
+   Лабораторная работа № 4. Дополнительное задание
+   Секция 1 сайта-визитки
+   Палитра: синяя / технологичная
+   ============================================================ */
+
+/* ---------- Переменные ---------- */
+:root {
+    --bg: #060a13;
+    --bg-soft: #0c1526;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #e9eefc;
+    --muted: #97a5bf;
+    --accent: #4f8cff;
+    --accent-2: #22d3ee;
+    --radius: 22px;
+}
+
+/* ---------- Сброс ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Секция ---------- */
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 72px);
+    overflow: hidden;
+}
+
+/* Мягкое свечение на фоне */
+.hero__glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(600px 420px at 12% 18%, rgba(79, 140, 255, 0.22), transparent 65%),
+        radial-gradient(520px 380px at 88% 78%, rgba(34, 211, 238, 0.16), transparent 62%);
+    pointer-events: none;
+}
+
+/* Тонкая сетка поверх фона */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 78%);
+    pointer-events: none;
+}
+
+.hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+
+/* ---------- Текст ---------- */
+.hero__content {
+    animation: fade-up 0.7s ease both;
+}
+
+.hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 7px 16px 7px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #b9c8e6;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+}
+
+.hero__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.16);
+}
+
+.hero__title {
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    text-wrap: balance;
+}
+
+.hero__name {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero__subtitle {
+    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    font-weight: 600;
+    color: #c7d4ee;
+    margin-bottom: 16px;
+}
+
+.hero__text {
+    max-width: 54ch;
+    font-size: clamp(0.98rem, 1.3vw, 1.06rem);
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+/* ---------- Теги услуг ---------- */
+.hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.hero__tags li {
+    padding: 7px 15px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #cdd9f0;
+    background: rgba(79, 140, 255, 0.1);
+    border: 1px solid rgba(79, 140, 255, 0.28);
+    border-radius: 999px;
+}
+
+/* ---------- Кнопки ---------- */
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn--primary {
+    color: #04101f;
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+    box-shadow: 0 12px 28px -12px rgba(79, 140, 255, 0.85);
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -14px rgba(34, 211, 238, 0.9);
+}
+
+.btn--ghost {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.btn--ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(79, 140, 255, 0.14);
+    border-color: rgba(79, 140, 255, 0.55);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+/* ---------- Фото ---------- */
+.hero__media {
+    position: relative;
+    animation: fade-up 0.7s ease 0.15s both;
+}
+
+.hero__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* Карточка-подпись поверх фото */
+.hero__card {
+    position: absolute;
+    left: -18px;
+    bottom: 26px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 22px;
+    background: rgba(12, 21, 38, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.95);
+}
+
+.hero__card-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero__card-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+/* ---------- Анимация появления ---------- */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 900px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero__media {
+        order: -1;
+        max-width: 420px;
+    }
+
+    .hero__photo {
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero__card {
+        left: auto;
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: 28px 18px 48px;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .hero__card {
+        padding: 10px 16px;
+    }
+}
+
+/* ---------- Уважение к настройкам пользователя ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero__content,
+    .hero__media {
+        animation: none;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио лабораторных работ Владислава по дисциплине Web-Design">
+    <title>Владислав — портфолио лабораторных работ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 (CDN) -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- ===== 3. Адаптивное навигационное меню (navbar + collapse) ===== -->
+    <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Основное меню">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#top">Владислав<span class="text-info">.dev</span></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#works">Карусель</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#all">Все работы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Навыки</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Лабораторные
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-lg-end">
+                            <li><a class="dropdown-item" href="../../lab4/task1/index.html">№ 4. Селекторы CSS</a></li>
+                            <li><a class="dropdown-item" href="../../lab5/task1/index.html">№ 5. Позиционирование и Flexbox</a></li>
+                            <li><a class="dropdown-item" href="../../lab6/task1/index.html">№ 6. Вёрстка на CSS Grid</a></li>
+                            <li><a class="dropdown-item" href="../../lab7/task1/index.html">№ 7. Простые скрипты</a></li>
+                            <li><a class="dropdown-item" href="../../lab8/task1/index.html">№ 8. DOM — список задач</a></li>
+                            <li><a class="dropdown-item" href="../../lab9/task1/index.html">№ 9. Асинхронный JavaScript</a></li>
+                            <li><a class="dropdown-item" href="../../lab10/task1/index.html">№ 10. Работа с jQuery</a></li>
+                            <li><a class="dropdown-item" href="../../lab11/task1/index.html">№ 11. Адаптивная вёрстка с Bootstrap</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../../lab10/task2/index.html">Сайт-визитка</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Связаться</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <!-- Переключатель темы — элемент управления form-switch -->
+                        <div class="form-check form-switch mb-0 py-2 py-lg-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch" checked>
+                            <label class="form-check-label small" for="themeSwitch">Тёмная тема</label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Шапка страницы ===== -->
+    <header class="hero py-5">
+        <div class="container py-lg-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill text-bg-info mb-3">Web-Design · АУпПРБ</span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Портфолио <span class="text-gradient">лабораторных работ</span>
+                    </h1>
+                    <p class="lead text-body-secondary mb-4">
+                        Все мои работы по дисциплине Web-Design в одном месте: от CSS-селекторов
+                        до адаптивной вёрстки на Bootstrap. У каждой работы есть описание и ссылка на сайт.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary btn-lg" href="#works">Смотреть работы</a>
+                        <a class="btn btn-outline-light btn-lg" href="../../lab10/task2/index.html">Сайт-визитка</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card stats-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-baseline mb-2">
+                                <span class="fw-semibold">Выполнено лабораторных</span>
+                                <span class="fs-4 fw-bold">8 / 8</span>
+                            </div>
+                            <div class="progress mb-4" role="progressbar" aria-label="Выполнено лабораторных"
+                                 aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="height: 10px">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                            </div>
+                            <div class="row text-center g-3">
+                                <div class="col-4">
+                                    <div class="fs-3 fw-bold text-info">3</div>
+                                    <div class="small text-body-secondary">CSS</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="fs-3 fw-bold text-info">3</div>
+                                    <div class="small text-body-secondary">JavaScript</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="fs-3 fw-bold text-info">2</div>
+                                    <div class="small text-body-secondary">Библиотеки</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== 1. Карусель с выполненными работами ===== -->
+        <section class="py-5" id="works">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div>
+                        <p class="section-eyebrow mb-1">Карусель</p>
+                        <h2 class="fw-bold mb-0">Выполненные работы</h2>
+                    </div>
+                    <!-- Кнопки управления каруселью из JS -->
+                    <div class="btn-group" role="group" aria-label="Управление каруселью">
+                        <button class="btn btn-outline-secondary" type="button" id="carouselPause"
+                                data-bs-toggle="tooltip" data-bs-title="Остановить автопрокрутку">Пауза</button>
+                        <button class="btn btn-outline-secondary" type="button" id="carouselPlay"
+                                data-bs-toggle="tooltip" data-bs-title="Включить автопрокрутку">Автопрокрутка</button>
+                    </div>
+                </div>
+
+                <div id="worksCarousel" class="carousel slide works-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+                    <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="3" aria-label="Слайд 4"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="4" aria-label="Слайд 5"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="5" aria-label="Слайд 6"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="6" aria-label="Слайд 7"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="7" aria-label="Слайд 8"></button>
+                    <button type="button" data-bs-target="#worksCarousel" data-bs-slide-to="8" aria-label="Слайд 9"></button>
+                    </div>
+
+                    <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/site.jpg" class="slide__img" alt="Скриншот: Сайт-визитка" loading="eager">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Проект</span>
+                                        <span class="badge rounded-pill text-bg-secondary">Доп. задания 4–10</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Сайт-визитка</h3>
+                                    <p class="text-body-secondary mb-4">Сайт-визитка, который рос от лабы к лабе: hero, достижения на Flexbox, технологии на Grid, меню, форма отзывов и jQuery-анимации.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab10/task2/index.html">Открыть визитку →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab4.jpg" class="slide__img" alt="Скриншот: Селекторы CSS" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 4</span>
+                                        <span class="badge rounded-pill text-bg-secondary">CSS и вёрстка</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Селекторы CSS</h3>
+                                    <p class="text-body-secondary mb-4">Страница раскрашена только CSS-селекторами, без стилей у отдельных элементов.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab4/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab4/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab5.jpg" class="slide__img" alt="Скриншот: Позиционирование и Flexbox" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 5</span>
+                                        <span class="badge rounded-pill text-bg-secondary">CSS и вёрстка</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Позиционирование и Flexbox</h3>
+                                    <p class="text-body-secondary mb-4">Блоки расставлены по образцу с помощью static, relative, absolute и fixed.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab5/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab5/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab6.jpg" class="slide__img" alt="Скриншот: Вёрстка на CSS Grid" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 6</span>
+                                        <span class="badge rounded-pill text-bg-secondary">CSS и вёрстка</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Вёрстка на CSS Grid</h3>
+                                    <p class="text-body-secondary mb-4">Сложная сетка с именованными областями grid-template-areas по образцу.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab6/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab6/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab7.jpg" class="slide__img" alt="Скриншот: Простые скрипты" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 7</span>
+                                        <span class="badge rounded-pill text-bg-secondary">JavaScript</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Простые скрипты</h3>
+                                    <p class="text-body-secondary mb-4">35 функций на JavaScript: код каждой и результаты проверочных вызовов на странице.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab7/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab7/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab8.jpg" class="slide__img" alt="Скриншот: DOM — список задач" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 8</span>
+                                        <span class="badge rounded-pill text-bg-secondary">JavaScript</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">DOM — список задач</h3>
+                                    <p class="text-body-secondary mb-4">To-Do List: добавление, удаление и отметка задач с помощью методов DOM.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab8/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab8/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab9.jpg" class="slide__img" alt="Скриншот: Асинхронный JavaScript" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 9</span>
+                                        <span class="badge rounded-pill text-bg-secondary">JavaScript</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Асинхронный JavaScript</h3>
+                                    <p class="text-body-secondary mb-4">Задачи по очереди через async/await, посты с JSONPlaceholder и курсы валют Беларусбанка.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab9/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab9/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab10.jpg" class="slide__img" alt="Скриншот: Работа с jQuery" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 10</span>
+                                        <span class="badge rounded-pill text-bg-secondary">Библиотеки</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Работа с jQuery</h3>
+                                    <p class="text-body-secondary mb-4">Селекторы, манипуляции с DOM, события blur и submit без перезагрузки страницы.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab10/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="../../lab10/task2/index.html">Доп. задание</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-0 align-items-stretch slide">
+                            <div class="col-lg-7">
+                                <div class="slide__media">
+                                    <img src="img/lab11.jpg" class="slide__img" alt="Скриншот: Адаптивная вёрстка с Bootstrap" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="slide__body">
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge text-bg-primary">Лаб. № 11</span>
+                                        <span class="badge rounded-pill text-bg-secondary">Библиотеки</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-3">Адаптивная вёрстка с Bootstrap</h3>
+                                    <p class="text-body-secondary mb-4">Секция из четырёх блоков, которая перестраивается на xl, md и телефонах.</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                                        <a class="btn btn-primary" href="../../lab11/task1/index.html">Открыть работу →</a>
+                                    <a class="btn btn-outline-light" href="#top">Вы здесь ✓</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#worksCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущая работа</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#worksCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующая работа</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Все работы: фильтр + карточки ===== -->
+        <section class="py-5 section-alt" id="all">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div>
+                        <p class="section-eyebrow mb-1">Каталог</p>
+                        <h2 class="fw-bold mb-0">Все лабораторные</h2>
+                    </div>
+
+                    <!-- Фильтр: группа переключателей (btn-check) -->
+                    <div class="btn-group flex-wrap" role="group" aria-label="Фильтр по темам" id="labFilter">
+                        <input type="radio" class="btn-check" name="labFilter" id="fAll" value="all" checked>
+                        <label class="btn btn-outline-primary" for="fAll">Все</label>
+
+                        <input type="radio" class="btn-check" name="labFilter" id="fCss" value="css">
+                        <label class="btn btn-outline-primary" for="fCss">CSS</label>
+
+                        <input type="radio" class="btn-check" name="labFilter" id="fJs" value="js">
+                        <label class="btn btn-outline-primary" for="fJs">JavaScript</label>
+
+                        <input type="radio" class="btn-check" name="labFilter" id="fLib" value="lib">
+                        <label class="btn btn-outline-primary" for="fLib">Библиотеки</label>
+                    </div>
+                </div>
+
+                <!-- row-cols-*: сколько карточек в ряду на каждом брейкпоинте -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4" id="labCards">
+                <div class="col lab-card-col" data-cat="css">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab4.jpg" class="card-img-top" alt="Скриншот: Селекторы CSS" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 4</span>
+                                <small class="text-body-secondary">CSS и вёрстка</small>
+                            </div>
+                            <h3 class="h5 card-title">Селекторы CSS</h3>
+                            <p class="card-text text-body-secondary">Страница раскрашена только CSS-селекторами, без стилей у отдельных элементов.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">Селекторы</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Специфичность</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Псевдоклассы</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab4/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="4">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="css">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab5.jpg" class="card-img-top" alt="Скриншот: Позиционирование и Flexbox" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 5</span>
+                                <small class="text-body-secondary">CSS и вёрстка</small>
+                            </div>
+                            <h3 class="h5 card-title">Позиционирование и Flexbox</h3>
+                            <p class="card-text text-body-secondary">Блоки расставлены по образцу с помощью static, relative, absolute и fixed.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">position</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Flexbox</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Блочная модель</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab5/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="5">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="css">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab6.jpg" class="card-img-top" alt="Скриншот: Вёрстка на CSS Grid" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 6</span>
+                                <small class="text-body-secondary">CSS и вёрстка</small>
+                            </div>
+                            <h3 class="h5 card-title">Вёрстка на CSS Grid</h3>
+                            <p class="card-text text-body-secondary">Сложная сетка с именованными областями grid-template-areas по образцу.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">CSS Grid</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">grid-areas</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Адаптивность</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab6/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="6">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="js">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab7.jpg" class="card-img-top" alt="Скриншот: Простые скрипты" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 7</span>
+                                <small class="text-body-secondary">JavaScript</small>
+                            </div>
+                            <h3 class="h5 card-title">Простые скрипты</h3>
+                            <p class="card-text text-body-secondary">35 функций на JavaScript: код каждой и результаты проверочных вызовов на странице.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">Функции</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Массивы</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Объекты</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab7/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="7">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="js">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab8.jpg" class="card-img-top" alt="Скриншот: DOM — список задач" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 8</span>
+                                <small class="text-body-secondary">JavaScript</small>
+                            </div>
+                            <h3 class="h5 card-title">DOM — список задач</h3>
+                            <p class="card-text text-body-secondary">To-Do List: добавление, удаление и отметка задач с помощью методов DOM.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">DOM</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">События</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">localStorage</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab8/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="8">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="js">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab9.jpg" class="card-img-top" alt="Скриншот: Асинхронный JavaScript" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 9</span>
+                                <small class="text-body-secondary">JavaScript</small>
+                            </div>
+                            <h3 class="h5 card-title">Асинхронный JavaScript</h3>
+                            <p class="card-text text-body-secondary">Задачи по очереди через async/await, посты с JSONPlaceholder и курсы валют Беларусбанка.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">Promise</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">async / await</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">fetch</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab9/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="9">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="lib">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab10.jpg" class="card-img-top" alt="Скриншот: Работа с jQuery" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 10</span>
+                                <small class="text-body-secondary">Библиотеки</small>
+                            </div>
+                            <h3 class="h5 card-title">Работа с jQuery</h3>
+                            <p class="card-text text-body-secondary">Селекторы, манипуляции с DOM, события blur и submit без перезагрузки страницы.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">jQuery</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Анимации</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">События</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab10/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="10">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="col lab-card-col" data-cat="lib">
+                    <article class="card lab-card h-100">
+                        <img src="img/lab11.jpg" class="card-img-top" alt="Скриншот: Адаптивная вёрстка с Bootstrap" loading="lazy">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-primary">Лаб. № 11</span>
+                                <small class="text-body-secondary">Библиотеки</small>
+                            </div>
+                            <h3 class="h5 card-title">Адаптивная вёрстка с Bootstrap</h3>
+                            <p class="card-text text-body-secondary">Секция из четырёх блоков, которая перестраивается на xl, md и телефонах.</p>
+                            <div class="d-flex flex-wrap gap-1 mb-3"><span class="badge bg-body-secondary text-body-emphasis fw-medium">Bootstrap</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Grid-система</span><span class="badge bg-body-secondary text-body-emphasis fw-medium">Компоненты</span></div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <a class="btn btn-primary btn-sm" href="../../lab11/task1/index.html">Открыть</a>
+                                <button class="btn btn-outline-secondary btn-sm" type="button"
+                                        data-bs-toggle="modal" data-bs-target="#labModal" data-lab="11">Подробнее</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Навыки: аккордеон ===== -->
+        <section class="py-5" id="skills">
+            <div class="container">
+                <div class="row g-4 g-lg-5">
+                    <div class="col-lg-5">
+                        <p class="section-eyebrow mb-1">Навыки</p>
+                        <h2 class="fw-bold mb-3">Чему я научился</h2>
+                        <p class="text-body-secondary mb-4">
+                            Каждая лабораторная добавляла новый инструмент, и все они пригодились
+                            при создании сайта-визитки.
+                        </p>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span>HTML и CSS</span><span>95%</span></div>
+                            <div class="progress" role="progressbar" aria-label="HTML и CSS" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span>JavaScript</span><span>85%</span></div>
+                            <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-info" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span>jQuery и Bootstrap</span><span>80%</span></div>
+                            <div class="progress" role="progressbar" aria-label="jQuery и Bootstrap" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="accordion" id="skillsAccordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#acc1" aria-expanded="true" aria-controls="acc1">
+                                        Вёрстка: селекторы, Flexbox, Grid
+                                    </button>
+                                </h3>
+                                <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#skillsAccordion">
+                                    <div class="accordion-body text-body-secondary">
+                                        Стилизую элементы любыми селекторами, раскладываю блоки через Flexbox и CSS Grid,
+                                        позиционирую элементы и делаю вёрстку адаптивной под телефоны и планшеты.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#acc2" aria-expanded="false" aria-controls="acc2">
+                                        JavaScript и DOM
+                                    </button>
+                                </h3>
+                                <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#skillsAccordion">
+                                    <div class="accordion-body text-body-secondary">
+                                        Пишу функции для работы с числами, строками, массивами и объектами,
+                                        создаю и меняю элементы страницы, обрабатываю события и сохраняю данные в localStorage.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#acc3" aria-expanded="false" aria-controls="acc3">
+                                        Асинхронность и работа с API
+                                    </button>
+                                </h3>
+                                <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#skillsAccordion">
+                                    <div class="accordion-body text-body-secondary">
+                                        Использую Promise и async/await, получаю данные с сервера через fetch,
+                                        обрабатываю ошибки и понимаю, что такое CORS и Event Loop.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#acc4" aria-expanded="false" aria-controls="acc4">
+                                        Библиотеки: jQuery и Bootstrap
+                                    </button>
+                                </h3>
+                                <div id="acc4" class="accordion-collapse collapse" data-bs-parent="#skillsAccordion">
+                                    <div class="accordion-body text-body-secondary">
+                                        Подключаю библиотеки через CDN, делаю анимации на jQuery, собираю адаптивные
+                                        страницы из сетки и готовых компонентов Bootstrap: эта страница — пример.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Связаться: форма с проверкой Bootstrap ===== -->
+        <section class="py-5 section-alt" id="contact">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <p class="section-eyebrow mb-1 text-lg-center">Контакты</p>
+                        <h2 class="fw-bold mb-4 text-lg-center">Есть вопрос по работам?</h2>
+
+                        <form class="card card-body p-4 needs-validation" id="contactForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="cName" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="cName" required minlength="2">
+                                    <div class="invalid-feedback">Введите имя (минимум 2 символа).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="cEmail" class="form-label">E-mail</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text">@</span>
+                                        <input type="email" class="form-control" id="cEmail" required>
+                                        <div class="invalid-feedback">Введите корректный e-mail.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="cLab" class="form-label">Лабораторная</label>
+                                    <select class="form-select" id="cLab" required>
+                                        <option value="" selected disabled>Выберите работу...</option>
+                                        <option>№ 4. Селекторы CSS</option>
+                                        <option>№ 5. Позиционирование и Flexbox</option>
+                                        <option>№ 6. Вёрстка на CSS Grid</option>
+                                        <option>№ 7. Простые скрипты</option>
+                                        <option>№ 8. DOM — список задач</option>
+                                        <option>№ 9. Асинхронный JavaScript</option>
+                                        <option>№ 10. Работа с jQuery</option>
+                                        <option>№ 11. Адаптивная вёрстка с Bootstrap</option>
+                                        <option>Сайт-визитка</option>
+                                    </select>
+                                    <div class="invalid-feedback">Выберите лабораторную.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="cMessage" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="cMessage" rows="4" required minlength="5"></textarea>
+                                    <div class="invalid-feedback">Напишите сообщение.</div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="cAgree" required>
+                                        <label class="form-check-label" for="cAgree">Согласен на обработку данных</label>
+                                        <div class="invalid-feedback">Нужно согласие.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 d-grid d-sm-flex justify-content-sm-end">
+                                    <button class="btn btn-primary px-4" type="submit">Отправить</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 border-top">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span class="text-body-secondary small">© 2026 Владислав · Лабораторные работы по Web-Design</span>
+            <a class="btn btn-sm btn-outline-secondary" href="#top">Наверх ↑</a>
+        </div>
+    </footer>
+
+    <!-- ===== Модальное окно «Подробнее» (заполняется скриптом) ===== -->
+    <div class="modal fade" id="labModal" tabindex="-1" aria-labelledby="labModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="labModalTitle">Лабораторная</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <h3 class="h6 text-info">Основное задание</h3>
+                    <ul id="labModalMain" class="mb-4"></ul>
+                    <h3 class="h6 text-info">Дополнительное задание</h3>
+                    <p id="labModalExtra" class="mb-0"></p>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-outline-secondary" id="labModalExtraLink" href="#">Доп. задание</a>
+                    <a class="btn btn-primary" id="labModalMainLink" href="#">Открыть работу</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Уведомление (toast) после отправки формы ===== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="sentToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">Спасибо! Сообщение отправлено.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (нужен для navbar, carousel, modal, dropdown, accordion, toast, tooltip) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>

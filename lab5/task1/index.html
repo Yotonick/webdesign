@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа № 5: Позиционирование</title>
+    <style>
+        /* ============================================================
+           Лабораторная работа № 5. Позиционирование элементов
+           Используются: блочная модель (width, height, margin)
+           и свойство position: static, relative, absolute, fixed,
+           а также z-index для управления наложением.
+           ============================================================ */
+
+        /* Общие настройки всех блоков (блочная модель) */
+        div {
+            margin: 5px;              /* внешний отступ между блоками */
+            box-sizing: border-box;   /* размеры включают padding и border */
+            font-size: 14px;          /* русские подписи длиннее английских */
+            line-height: 1.2;
+        }
+
+        /* ---------- 1. STATIC — обычный поток документа ----------
+           position: static — значение по умолчанию.
+           Свойства top/left на такие блоки не действуют. */
+        .box-static {
+            position: static;
+            width: 80px;
+            height: 80px;
+            background-color: lightblue;
+        }
+
+        /* ---------- 2. RELATIVE — смещение от своего места ----------
+           Блок сдвигается относительно своего обычного положения,
+           но место в потоке за ним сохраняется. */
+        .box-relative-1 {
+            position: relative;
+            top: 15px;                /* вниз на 15px */
+            left: 15px;               /* вправо на 15px */
+            width: 100px;
+            height: 100px;
+            background-color: lightgreen;
+        }
+
+        .box-relative-2 {
+            position: relative;
+            top: -20px;               /* вверх на 20px — наезжает на «Относительный 1» */
+            left: 20px;
+            width: 120px;
+            height: 120px;
+            background-color: pink;
+        }
+
+        /* ---------- 3. ABSOLUTE внутри контейнера ----------
+           Контейнер с position: relative становится точкой отсчёта
+           для вложенных абсолютных блоков.
+           z-index: 0 создаёт у контейнера свой контекст наложения,
+           поэтому его содержимое не перекрывает фиксированные блоки. */
+        .container {
+            position: relative;
+            z-index: 0;
+            width: 300px;
+            height: 300px;
+            background-color: lightgray;
+        }
+
+        .box-absolute-1 {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 3;               /* самый верхний внутри контейнера */
+            width: 100px;
+            height: 100px;
+            margin: 0;
+            background-color: coral;
+        }
+
+        .box-absolute-2 {
+            position: absolute;
+            top: 70px;
+            left: 50px;
+            z-index: 2;
+            width: 120px;
+            height: 120px;
+            margin: 0;
+            background-color: skyblue;
+        }
+
+        .box-absolute-3 {
+            position: absolute;
+            top: 120px;
+            left: 80px;
+            z-index: 1;               /* самый нижний внутри контейнера */
+            width: 140px;
+            height: 140px;
+            margin: 0;
+            background-color: purple;
+        }
+
+        /* ---------- 4. Наложение блоков с z-index ----------
+           Абсолютные блоки вне контейнера отсчитываются от страницы.
+           Чем больше z-index, тем выше блок в стопке. */
+        .box-zindex-1 {
+            position: absolute;
+            top: 43px;
+            left: 148px;
+            z-index: 5;               /* выше — перекрывает второй блок */
+            width: 150px;
+            height: 150px;
+            margin: 0;
+            background-color: lightcoral;
+        }
+
+        .box-zindex-2 {
+            position: absolute;
+            top: 93px;
+            left: 178px;
+            z-index: 4;               /* ниже — частично скрыт под первым */
+            width: 150px;
+            height: 150px;
+            margin: 0;
+            background-color: lightseagreen;
+        }
+
+        /* ---------- 5. FIXED — привязка к окну браузера ----------
+           Блоки остаются на месте при прокрутке страницы. */
+        .box-fixed-1 {
+            position: fixed;
+            top: 3px;
+            right: 10px;
+            width: 80px;
+            height: 80px;
+            margin: 0;
+            background-color: yellow;
+        }
+
+        .box-fixed-2 {
+            position: fixed;
+            bottom: 3px;
+            left: 8px;
+            width: 100px;
+            height: 100px;
+            margin: 0;
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Блоки со статичным позиционированием -->
+    <div class="box-static">Статичный</div>
+    <div class="box-static">Статичный</div>
+
+    <!-- Блоки с относительным позиционированием -->
+    <div class="box-relative-1">Относительный 1</div>
+    <div class="box-relative-2">Относительный 2</div>
+
+    <!-- Контейнер с абсолютно позиционированными блоками внутри -->
+    <div class="container">
+        <div class="box-absolute-1">Абсолютный<br>1</div>
+        <div class="box-absolute-2">Абсолютный<br>2</div>
+        <div class="box-absolute-3">Абсолютный<br>3</div>
+    </div>
+
+    <!-- Перекрывающиеся блоки с z-index вне контейнера -->
+    <div class="box-zindex-1">Z-индекс 5</div>
+    <div class="box-zindex-2">Z-индекс 4</div>
+
+    <!-- Блоки с фиксированным позиционированием -->
+    <div class="box-fixed-1">Фикси&shy;рованный сверху справа</div>
+    <div class="box-fixed-2">Фиксированный снизу слева</div>
+
+</body>
+</html>

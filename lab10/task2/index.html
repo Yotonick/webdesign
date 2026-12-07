@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Владислав — веб-разработчик. Создаю современные сайты и веб-приложения.">
+    <title>Владислав — веб-разработчик</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Лаб. 8: меню навигации по странице (на телефоне — бургер-меню) -->
+    <header class="site-header" id="siteHeader">
+        <div class="site-header__inner">
+            <a class="logo" href="#hero">Владислав<span>.dev</span></a>
+
+            <button class="burger" id="burger" type="button"
+                    aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="menu" id="menu" aria-label="Навигация по странице">
+                <a class="menu__link" href="#hero">Главная</a>
+                <a class="menu__link" href="#achievements">Достижения</a>
+                <a class="menu__link" href="#tech">Технологии</a>
+                <a class="menu__link" href="#feedback">Отзывы</a>
+                <a class="menu__link" href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Секция 1 сайта-визитки (hero) -->
+    <section class="hero" id="hero">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__inner">
+            <div class="hero__content">
+                <p class="hero__badge">
+                    <span class="hero__dot" aria-hidden="true"></span>
+                    Открыт к новым проектам
+                </p>
+
+                <h1 class="hero__title">
+                    Привет! Я <span class="hero__name">Владислав</span> — веб-разработчик
+                </h1>
+
+                <h2 class="hero__subtitle">Создаю современные веб-приложения</h2>
+
+                <p class="hero__text">
+                    Студент 3 курса АУпПРБ, специальность «Управление информационными ресурсами».
+                    Уже 6 лет занимаюсь разработкой сайтов — от лендингов до полноценных веб-приложений.
+                </p>
+
+                <ul class="hero__tags">
+                    <li>Сайты</li>
+                    <li>Веб-приложения</li>
+                    <li>Адаптивная вёрстка</li>
+                </ul>
+
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="mailto:gymnasium3bobr@gmail.com">
+                        Связаться со мной
+                    </a>
+                    <!-- Навигационная ссылка на следующую секцию сайта -->
+                    <a class="btn btn--ghost" href="#achievements">
+                        Мои достижения
+                        <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero__media">
+                <img
+                    class="hero__photo"
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+                    alt="Рабочее место веб-разработчика: ноутбук с открытым кодом"
+                    loading="eager"
+                    width="1000"
+                    height="667">
+                <div class="hero__card">
+                    <span class="hero__card-value">6 лет</span>
+                    <span class="hero__card-label">опыта в веб-разработке</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 2 сайта-визитки: «Мои достижения» (вёрстка на Flexbox) -->
+    <section class="achievements" id="achievements">
+        <div class="section__inner">
+            <header class="section__head">
+                <p class="section__eyebrow">Достижения</p>
+                <h2 class="section__title">Мои достижения</h2>
+                <p class="section__lead">
+                    Несколько результатов, которыми я горжусь за годы работы в веб-разработке.
+                </p>
+            </header>
+
+            <div class="achievements__list">
+                <article class="achievement">
+                    <div class="achievement__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                    </div>
+                    <div class="achievement__body">
+                        <span class="achievement__value">6 лет</span>
+                        <h3 class="achievement__title">В веб-разработке</h3>
+                        <p class="achievement__text">
+                            С 2020 года прошёл путь от первых HTML-страниц до полноценных
+                            веб-приложений и сам веду проекты от макета до запуска.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="achievement">
+                    <div class="achievement__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+                    </div>
+                    <div class="achievement__body">
+                        <span class="achievement__value">30+</span>
+                        <h3 class="achievement__title">Завершённых проектов</h3>
+                        <p class="achievement__text">
+                            Лендинги, сайты-визитки и интернет-магазины для малого бизнеса
+                            и творческих команд — все сданы в срок.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="achievement">
+                    <div class="achievement__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>
+                    </div>
+                    <div class="achievement__body">
+                        <span class="achievement__value">3 игры</span>
+                        <h3 class="achievement__title">Собственные браузерные игры</h3>
+                        <p class="achievement__text">
+                            Написал на чистом JavaScript карточную игру, аркадную гонку
+                            и головоломку — без сторонних движков.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="achievement">
+                    <div class="achievement__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                    </div>
+                    <div class="achievement__body">
+                        <span class="achievement__value">95+</span>
+                        <h3 class="achievement__title">Баллов в Lighthouse</h3>
+                        <p class="achievement__text">
+                            Слежу за скоростью и доступностью: мои сайты быстро загружаются
+                            и удобны на любых устройствах.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 3 сайта-визитки: «Технологии, которыми я владею» (вёрстка на CSS Grid) -->
+    <section class="tech-section" id="tech">
+        <div class="section__inner">
+            <header class="section__head">
+                <p class="section__eyebrow">Навыки</p>
+                <h2 class="section__title">Технологии, которыми я владею</h2>
+                <p class="section__lead">
+                    Инструменты, с которыми я каждый день создаю сайты и веб-приложения.
+                </p>
+            </header>
+
+            <div class="tech__grid">
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/html5.svg" alt="Логотип HTML5" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">HTML5</h3>
+                        <p class="tech__text">Семантическая разметка, формы, доступность и SEO-оптимизация страниц.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="95"><span></span></div>
+                            <span class="tech__label">Эксперт</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/css3.svg" alt="Логотип CSS3" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">CSS3</h3>
+                        <p class="tech__text">Flexbox, Grid, анимации, адаптивная вёрстка и современные селекторы.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="92"><span></span></div>
+                            <span class="tech__label">Эксперт</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/javascript.svg" alt="Логотип JavaScript" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">JavaScript</h3>
+                        <p class="tech__text">Логика интерфейсов, работа с DOM и API, браузерные игры на чистом JS.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="85"><span></span></div>
+                            <span class="tech__label">Продвинутый</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/react.svg" alt="Логотип React" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">React</h3>
+                        <p class="tech__text">Компонентные интерфейсы, хуки и одностраничные веб-приложения.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="75"><span></span></div>
+                            <span class="tech__label">Уверенный</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/git.svg" alt="Логотип Git и GitHub" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">Git и GitHub</h3>
+                        <p class="tech__text">Контроль версий, ветки, pull request и публикация сайтов на GitHub Pages.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="80"><span></span></div>
+                            <span class="tech__label">Уверенный</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tech">
+                    <div class="tech__icon">
+                        <img src="icons/figma.svg" alt="Логотип Figma" width="56" height="56">
+                    </div>
+                    <div class="tech__body">
+                        <h3 class="tech__title">Figma</h3>
+                        <p class="tech__text">Работа с макетами: перенос дизайна в код, прототипы и UI-компоненты.</p>
+                        <div class="tech__level">
+                            <div class="tech__bar" data-level="70"><span></span></div>
+                            <span class="tech__label">Уверенный</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Лаб. 10: раскрывающийся блок (jQuery .slideToggle) -->
+            <div class="process">
+                <button class="process__toggle" type="button" aria-expanded="false" aria-controls="processBody">
+                    <span class="process__toggle-text">Показать этапы работы</span>
+                    <span class="process__arrow" aria-hidden="true">↓</span>
+                </button>
+
+                <div class="process__body" id="processBody">
+                <ol class="process__steps">
+                    <li class="process__step">
+                        <span class="process__num">01</span>
+                        <h3>Обсуждение</h3>
+                        <p>Выясняю задачу, цели сайта и пожелания по дизайну.</p>
+                    </li>
+                    <li class="process__step">
+                        <span class="process__num">02</span>
+                        <h3>Макет</h3>
+                        <p>Собираю структуру и дизайн в Figma, согласую с заказчиком.</p>
+                    </li>
+                    <li class="process__step">
+                        <span class="process__num">03</span>
+                        <h3>Вёрстка и код</h3>
+                        <p>Адаптивная вёрстка, анимации и логика на JavaScript.</p>
+                    </li>
+                    <li class="process__step">
+                        <span class="process__num">04</span>
+                        <h3>Запуск</h3>
+                        <p>Тестирую на разных устройствах и публикую сайт.</p>
+                    </li>
+                </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Лаб. 9: форма обратной связи (отправка в getform.io через fetch) -->
+    <section class="feedback" id="feedback">
+        <div class="section__inner">
+            <header class="section__head">
+                <p class="section__eyebrow">Обратная связь</p>
+                <h2 class="section__title">Оцените мой сайт</h2>
+                <p class="section__lead">
+                    Оставьте отзыв — это займёт меньше минуты и поможет мне сделать сайт лучше.
+                </p>
+            </header>
+
+            <form class="feedback__form" id="feedbackForm" novalidate>
+                <div class="field">
+                    <label class="field__label" for="fbName">Имя *</label>
+                    <input class="field__input" id="fbName" name="name" type="text"
+                           placeholder="Как вас зовут?" required maxlength="60">
+                    <span class="field__error" id="fbNameError"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="fbEmail">E-mail</label>
+                    <input class="field__input" id="fbEmail" name="email" type="email"
+                           placeholder="Необязательно">
+                    <span class="field__error" id="fbEmailError"></span>
+                </div>
+
+                <fieldset class="field field--full rating">
+                    <legend class="field__label">Оценка сайта *</legend>
+                    <div class="rating__stars">
+                        <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="Отлично">★</label>
+                        <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="Хорошо">★</label>
+                        <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="Нормально">★</label>
+                        <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="Плохо">★</label>
+                        <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="Ужасно">★</label>
+                    </div>
+                    <span class="field__error" id="fbRatingError"></span>
+                </fieldset>
+
+                <div class="field field--full">
+                    <label class="field__label" for="fbMessage">Отзыв *</label>
+                    <textarea class="field__input" id="fbMessage" name="message" rows="5"
+                              placeholder="Что понравилось, что улучшить?" required maxlength="1000"></textarea>
+                    <span class="field__error" id="fbMessageError"></span>
+                </div>
+
+                <!-- Поле-ловушка для спам-ботов: человек его не видит и не заполняет -->
+                <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
+
+                <div class="field--full feedback__actions">
+                    <button class="btn btn--primary" id="feedbackSubmit" type="submit">Отправить отзыв</button>
+                    <p class="feedback__status" id="feedbackStatus" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Лаб. 8: секция «Контакты» с интерактивными кнопками -->
+    <section class="contacts" id="contacts">
+        <div class="section__inner">
+            <header class="section__head">
+                <p class="section__eyebrow">Контакты</p>
+                <h2 class="section__title">Давайте поработаем вместе</h2>
+                <p class="section__lead">
+                    Напишите мне на почту — отвечаю в течение дня.
+                </p>
+            </header>
+
+            <div class="contacts__card">
+                <span class="contacts__email" id="email">gymnasium3bobr@gmail.com</span>
+                <div class="contacts__actions">
+                    <button class="btn btn--primary" id="copyEmailBtn" type="button">Скопировать e-mail</button>
+                    <a class="btn btn--ghost" href="mailto:gymnasium3bobr@gmail.com">Написать письмо</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="to-top" id="toTopBtn" type="button" aria-label="Наверх">↑</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+
+    <!-- Лаб. 10: jQuery (CDN) и эффекты на его основе -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    <script src="jquery-effects.js"></script>
+</body>
+</html>

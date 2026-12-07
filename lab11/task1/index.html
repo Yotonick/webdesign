@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаб. 11 — Адаптивная сетка Bootstrap</title>
+
+    <!-- Bootstrap 5 (CDN) -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- Подсказка: какой брейкпоинт сейчас активен (d-* классы) -->
+    <div class="breakpoint-badge badge text-bg-dark">
+        <span class="d-inline d-sm-none">xs &lt; 576px</span>
+        <span class="d-none d-sm-inline d-md-none">sm ≥ 576px</span>
+        <span class="d-none d-md-inline d-lg-none">md ≥ 768px</span>
+        <span class="d-none d-lg-inline d-xl-none">lg ≥ 992px</span>
+        <span class="d-none d-xl-inline">xl ≥ 1200px</span>
+    </div>
+
+    <main class="container py-4">
+        <h1 class="h3 mb-4">Лабораторная работа № 11. Адаптивная сетка</h1>
+
+        <!--
+            Сетка:
+            xl+  : [ Главная новость 8 ] [ Баннер    4 ]
+                   [  посты 2×2        ] [ Боковая   4 ]
+            md   : [ Главная новость 12, посты в один ряд ]
+                   [ Баннер 6 ] [ Боковая панель 6 ]
+            < md : Баннер → Главная новость → Боковая панель (всё по 12)
+        -->
+        <div class="row g-4">
+
+            <!-- ===== Главная новость ===== -->
+            <div class="col-12 col-xl-8">
+                <article class="block bg-primary text-white p-4 h-100">
+                    <span class="badge text-bg-light mb-2">Главная новость</span>
+                    <h2 class="h3">В АУпПРБ прошла неделя веб-разработки</h2>
+                    <p class="mb-4">
+                        Студенты представили свои сайты-визитки, браузерные игры и веб-приложения.
+                        Лучшие проекты будут опубликованы на сайте академии.
+                    </p>
+
+                    <!-- Список постов: вложенная сетка внутри колонки -->
+                    <div class="row g-4">
+                        <div class="col-12 col-md-3 col-xl-6">
+                            <div class="block post bg-light text-dark p-3 h-100">
+                                <h3 class="h6">Пост 1</h3>
+                                <p class="small mb-0">Как устроена сетка Bootstrap из 12 колонок.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 col-xl-6">
+                            <div class="block post bg-light text-dark p-3 h-100">
+                                <h3 class="h6">Пост 2</h3>
+                                <p class="small mb-0">Брейкпоинты: от телефона до широкого монитора.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 col-xl-6">
+                            <div class="block post bg-light text-dark p-3 h-100">
+                                <h3 class="h6">Пост 3</h3>
+                                <p class="small mb-0">Вложенные сетки: .row внутри .col.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 col-xl-6">
+                            <div class="block post bg-light text-dark p-3 h-100">
+                                <h3 class="h6">Пост 4</h3>
+                                <p class="small mb-0">Порядок колонок с классами order-*.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ===== Правая колонка: баннер + боковая панель =====
+                 На xl это одна колонка из 4, внутри — вложенная сетка,
+                 поэтому баннер стоит над боковой панелью.
+                 На телефонах обёртки «растворяются» (класс aside-wrap,
+                 display: contents в style.css), и баннер с панелью становятся
+                 обычными колонками общей строки. Тогда order-first поднимает
+                 баннер на самый верх, хотя в HTML он описан ниже. -->
+            <div class="col-12 col-xl-4 aside-wrap">
+                <div class="row g-4 aside-wrap">
+
+                    <!-- Рекламный баннер: на телефонах — первый (order-first),
+                         с md — на своём месте по HTML (order-md-0) -->
+                    <div class="col-12 col-md-6 col-xl-12 order-first order-md-0">
+                        <aside class="block banner bg-warning text-dark p-4 h-100">
+                            <span class="badge text-bg-dark mb-2">Реклама</span>
+                            <h2 class="h4">Курс «Bootstrap за неделю»</h2>
+                            <p class="mb-3">Научитесь верстать адаптивные сайты без единой строчки CSS.</p>
+                            <a href="#" class="btn btn-dark btn-sm">Подробнее</a>
+                        </aside>
+                    </div>
+
+                    <!-- Боковая панель -->
+                    <div class="col-12 col-md-6 col-xl-12">
+                        <aside class="block sidebar bg-success text-white p-4 h-100">
+                            <span class="badge text-bg-light mb-2">Боковая панель</span>
+                            <h2 class="h5">Популярные темы</h2>
+                            <ul class="list-unstyled mb-0">
+                                <li>Flexbox и Grid</li>
+                                <li>Асинхронный JavaScript</li>
+                                <li>Работа с jQuery</li>
+                                <li>Адаптивная вёрстка</li>
+                            </ul>
+                        </aside>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JS Bootstrap для этой страницы не нужен: сетка работает только на CSS -->
+</body>
+</html>

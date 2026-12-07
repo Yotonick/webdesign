@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лабораторная работа № 6: Сложный пример CSS Grid</title>
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+  }
+
+  /* Контейнер сетки
+     8 колонок: 6 равных (1fr), пустая колонка-разделитель шириной 0
+     и узкая колонка для футера.
+     6 строк: 4 строки по 150px, пустая строка-разделитель и строка футера.
+     Пустые дорожки нулевого размера дают двойной промежуток (2 × gap)
+     перед футером, как на образце. */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr) 0 1.56fr;
+    grid-template-rows: repeat(4, 150px) 0 auto;
+    grid-template-areas:
+      "wide   wide   wide   full   full   full   .  .     "
+      "bottom bottom bottom bottom bottom bottom .  .     "
+      "big    big    .      .      .      .      .  .     "
+      "big    big    .      .      .      .      .  .     "
+      ".      .      .      .      .      .      .  .     "
+      ".      .      .      .      .      .      .  footer";
+    gap: 10px;
+    width: 90%;
+    max-width: 1200px;
+  }
+
+  /* Цветные элементы сетки с именованными областями
+     Как на образце, «Заголовок», «Боковая панель» и «Контент» не видны:
+     они стоят в тех же областях, что и блоки 5–7, а те идут в HTML позже
+     и поэтому рисуются поверх. */
+  .item1 { grid-area: full;   background-color: #FF6B6B; } /* под «Во всю ширину» */
+  .item2 { grid-area: big;    background-color: #FFD93D; } /* под «Большой блок» */
+  .item3 { grid-area: wide;   background-color: #6BCB77; } /* под «Широкий блок» */
+  .item4 { grid-area: footer; background-color: #4D96FF; }
+  .item5 { grid-area: big;    background-color: #FFB6B9; }
+  .item6 { grid-area: wide;   background-color: #A1E8AF; }
+  .item7 { grid-area: full;   background-color: #FFE156; }
+  .item8 { grid-area: bottom; background-color: #FF9F1C; }
+
+  /* Адаптивность: на узких экранах блоки идут в одну колонку */
+  @media (max-width: 700px) {
+    .grid-container {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "wide"
+        "full"
+        "bottom"
+        "big"
+        "footer";
+      margin: 20px 0;
+    }
+
+    .grid-item {
+      min-height: 100px;
+    }
+  }
+
+  /* Оформление элементов сетки */
+  .grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-container">
+  <div class="grid-item item1">Заголовок</div>
+  <div class="grid-item item2">Боковая панель</div>
+  <div class="grid-item item3">Контент</div>
+  <div class="grid-item item4">Футер</div>
+  <div class="grid-item item5">Большой блок</div>
+  <div class="grid-item item6">Широкий блок</div>
+  <div class="grid-item item7">Во всю ширину</div>
+  <div class="grid-item item8">Нижний блок</div>
+</div>
+</body>
+</html>

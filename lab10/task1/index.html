@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лаб. 10 — Работа с jQuery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page">
+
+        <!-- Задание 1. Основы селекторов и манипуляций -->
+        <section class="card">
+            <p class="task-label">Задание 1. Селекторы и манипуляции</p>
+            <h1 id="pageTitle">Мой список дел</h1>
+
+            <ul id="todoList">
+                <li>Сделать лабораторную по веб-дизайну</li>
+                <li>Подготовиться к контрольной</li>
+                <li>Сходить в спортзал</li>
+                <li>Купить продукты</li>
+                <li>Позвонить родителям</li>
+            </ul>
+
+            <button id="changeBtn" type="button">Изменить страницу</button>
+        </section>
+
+        <!-- Задание 2. Работа с событиями и формами -->
+        <section class="card">
+            <p class="task-label">Задание 2. События и формы</p>
+            <h2>Вход</h2>
+
+            <form id="loginForm" novalidate>
+                <label for="userName">Имя</label>
+                <input type="text" id="userName" name="userName" placeholder="Введите имя">
+                <span class="error-text" id="nameError">Поле «Имя» не может быть пустым</span>
+
+                <label for="userPassword">Пароль</label>
+                <input type="password" id="userPassword" name="userPassword" placeholder="Введите пароль">
+
+                <button type="submit">Отправить</button>
+            </form>
+
+            <div id="greeting" class="greeting"></div>
+        </section>
+
+    </main>
+
+    <!-- Подключение jQuery через CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Лабораторная работа № 11. Свои стили — только для наглядности блоков,
+   вся раскладка сделана классами сетки Bootstrap */
+
+.block {
+    border-radius: 12px;
+}
+
+/* Фиксированная минимальная высота, чтобы структура была видна */
+.bg-primary.block {
+    min-height: 420px;
+}
+
+.post {
+    min-height: 120px;
+}
+
+.banner {
+    min-height: 200px;
+}
+
+.sidebar {
+    min-height: 240px;
+}
+
+/* Индикатор текущего брейкпоинта в углу экрана */
+.breakpoint-badge {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* На экранах меньше md обёртки правой колонки не создают своего блока:
+   баннер и боковая панель ведут себя как колонки общей строки .row,
+   и к ним можно применить order-* относительно главной новости */
+@media (max-width: 767.98px) {
+    .aside-wrap {
+        display: contents;
+    }
+}
