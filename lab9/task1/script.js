@@ -149,8 +149,8 @@ function pair(buy, sell) {
 const BB_API = "https://belarusbank.by/api/kursExchange?city=";
 
 const CORS_PROXIES = [
-    function (url) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url); },
-    function (url) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url); }
+    function (url) { return "https://api.cors.lol/?url=" + encodeURIComponent(url); },
+    function (url) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url); }
 ];
 
 // fetch с ограничением по времени, чтобы «зависший» прокси не держал страницу
