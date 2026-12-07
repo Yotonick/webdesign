@@ -180,7 +180,7 @@ async function fetchBelarusbank(city) {
 
     for (const attempt of attempts) {
         try {
-            const data = await fetchJson(attempt.url);
+            const data = await fetchJson(attempt.url, 15000);
             if (Array.isArray(data) && data.length > 0) {
                 console.log("Беларусбанк: данные получены " + attempt.name);
                 return { data: data, via: attempt.name };
