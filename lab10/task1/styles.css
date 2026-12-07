@@ -95,7 +95,7 @@ input:focus {
     border-color: #337ab7;
 }
 
-/* Красная рамка у пустого поля «Имя» — класс ставит jQuery */
+/* Красная рамка у пустого поля «Имя» - класс ставит jQuery */
 input.invalid {
     border: 2px solid #d9534f;
     background-color: #fff5f5;

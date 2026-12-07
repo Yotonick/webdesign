@@ -13,7 +13,7 @@ const LABS = {
             "Атрибутные селекторы, псевдоклассы и псевдоэлементы",
             "Селекторы потомков и соседей"
         ],
-        "extra": "Первая секция сайта-визитки — hero-блок с фото и кнопками.",
+        "extra": "Первая секция сайта-визитки - hero-блок с фото и кнопками.",
         "main_href": "../../lab4/task1/index.html",
         "extra_href": "../../lab4/task2/index.html"
     },
@@ -51,7 +51,7 @@ const LABS = {
         "extra_href": "../../lab7/task2/index.html"
     },
     "8": {
-        "title": "DOM — список задач",
+        "title": "DOM - список задач",
         "main": [
             "Создание элементов: createElement, appendChild",
             "Сохранение задач в localStorage",
@@ -65,7 +65,7 @@ const LABS = {
         "title": "Асинхронный JavaScript",
         "main": [
             "Три асинхронные функции и запуск через await",
-            "fetch к JSONPlaceholder — заголовки постов",
+            "fetch к JSONPlaceholder - заголовки постов",
             "fetch курсов валют с обработкой ошибок и CORS"
         ],
         "extra": "Форма обратной связи с отправкой отзывов в сервис getform.io.",
@@ -97,7 +97,7 @@ const LABS = {
 };
 
 
-/* ---------- Подсказки (tooltip) — в Bootstrap их нужно включать вручную ---------- */
+/* ---------- Подсказки (tooltip) - в Bootstrap их нужно включать вручную ---------- */
 
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
     new bootstrap.Tooltip(el);
@@ -135,7 +135,7 @@ document.querySelectorAll('input[name="labFilter"]').forEach(function (radio) {
         const cat = this.value;
         cardCols.forEach(function (col) {
             const show = cat === "all" || col.dataset.cat === cat;
-            // d-none — утилита Bootstrap: display: none
+            // d-none - утилита Bootstrap: display: none
             col.classList.toggle("d-none", !show);
         });
     });
@@ -146,7 +146,7 @@ document.querySelectorAll('input[name="labFilter"]').forEach(function (radio) {
 
 const labModal = document.getElementById("labModal");
 
-// Событие show.bs.modal: relatedTarget — кнопка, которая открыла окно
+// Событие show.bs.modal: relatedTarget - кнопка, которая открыла окно
 labModal.addEventListener("show.bs.modal", function (event) {
     const n = event.relatedTarget.dataset.lab;
     const lab = LABS[n];
@@ -166,7 +166,7 @@ labModal.addEventListener("show.bs.modal", function (event) {
 
     const extraLink = document.getElementById("labModalExtraLink");
     if (n === "11") {
-        // Доп. задание лабы 11 — это текущая страница
+        // Доп. задание лабы 11 - это текущая страница
         extraLink.href = "#top";
         extraLink.textContent = "Вы на этой странице";
     } else {
@@ -237,7 +237,7 @@ document.querySelectorAll('#mainNav .nav-link:not(.dropdown-toggle), #mainNav .d
         const href = link.getAttribute("href");
         const collapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
 
-        // Ссылка на другую страницу — просто закрываем меню и уходим
+        // Ссылка на другую страницу - просто закрываем меню и уходим
         if (!href.startsWith("#")) {
             collapse.hide();
             return;

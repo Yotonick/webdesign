@@ -11,7 +11,7 @@ $(document).ready(function () {
         // 1. Меняем текст заголовка страницы
         $("#pageTitle").text("Список дел обновлён с помощью jQuery");
 
-        // 2. Чётные пункты — серые, нечётные — белые.
+        // 2. Чётные пункты - серые, нечётные - белые.
         //    :nth-child(even/odd) считает с 1, как и привычная нумерация списка
         $("#todoList li:nth-child(even)").css("background-color", "#d3d3d3");
         $("#todoList li:nth-child(odd)").css("background-color", "#ffffff");
@@ -37,7 +37,7 @@ $(document).ready(function () {
     const $name = $("#userName");
     const $nameError = $("#nameError");
 
-    // Проверка поля «Имя»: пустое — красная рамка
+    // Проверка поля «Имя»: пустое - красная рамка
     function checkName() {
         const isEmpty = $.trim($name.val()) === "";
         $name.toggleClass("invalid", isEmpty);
@@ -45,7 +45,7 @@ $(document).ready(function () {
         return !isEmpty;
     }
 
-    // Событие blur — поле потеряло фокус
+    // Событие blur - поле потеряло фокус
     $name.on("blur", checkName);
 
     // Как только пользователь начал печатать, убираем подсветку

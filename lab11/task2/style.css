@@ -4,7 +4,7 @@
    шрифт Manrope и оформление слайдов карусели
    ============================================================ */
 
-/* Переопределяем переменные Bootstrap — цвета как на сайте-визитке */
+/* Переопределяем переменные Bootstrap - цвета как на сайте-визитке */
 :root,
 [data-bs-theme="light"] {
     --bs-font-sans-serif: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -58,7 +58,7 @@
     background-color: var(--bs-primary);
 }
 
-/* В светлой теме «светлая» обводка не видна — делаем её тёмной */
+/* В светлой теме «светлая» обводка не видна - делаем её тёмной */
 [data-bs-theme="light"] .btn-outline-light {
     --bs-btn-color: #212529;
     --bs-btn-border-color: #adb5bd;
@@ -142,7 +142,7 @@ html {
     padding: 2.5rem 3.5rem 3.5rem 2.5rem;
 }
 
-/* Индикаторы — внизу текстовой части */
+/* Индикаторы - внизу текстовой части */
 .works-carousel .carousel-indicators {
     margin-bottom: 1.1rem;
 }
@@ -177,7 +177,7 @@ html {
     }
 
     /* На десктопе стрелки и индикаторы не перекрывают текст:
-       правая стрелка уходит в правый край, индикаторы — под текст */
+       правая стрелка уходит в правый край, индикаторы - под текст */
     .works-carousel .carousel-indicators {
         left: calc(58.333% + 1rem);
         right: 1rem;
@@ -191,7 +191,7 @@ html {
         padding: 1.75rem 1.5rem 3.5rem;
     }
 
-    /* На планшетах и телефонах стрелки — по краям картинки */
+    /* На планшетах и телефонах стрелки - по краям картинки */
     .works-carousel .carousel-control-prev,
     .works-carousel .carousel-control-next {
         bottom: auto;

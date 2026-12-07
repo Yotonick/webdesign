@@ -18,7 +18,7 @@ function delay(ms) {
 // Вывод строки в лог на странице и в консоль
 function log(text, type) {
     const li = document.createElement("li");
-    li.textContent = new Date().toLocaleTimeString() + " — " + text;
+    li.textContent = new Date().toLocaleTimeString() + " - " + text;
     if (type) li.className = type;
     tasksLog.appendChild(li);
     console.log(text);
@@ -36,7 +36,7 @@ async function loadUserProfile() {
 async function loadSettings() {
     log("Загрузка настроек...");
     await delay(1000);
-    log("Настройки загружены: тема — тёмная", "done");
+    log("Настройки загружены: тема - тёмная", "done");
     return { theme: "dark" };
 }
 
@@ -73,7 +73,7 @@ runTasksBtn.addEventListener("click", runAllTasks);
 
 
 /* ============================================================
-   Задание 2. fetch к JSONPlaceholder — заголовки постов
+   Задание 2. fetch к JSONPlaceholder - заголовки постов
    ============================================================ */
 
 const loadPostsBtn = document.getElementById("loadPostsBtn");
@@ -88,7 +88,7 @@ async function loadPosts() {
     try {
         const response = await fetch("https://jsonplaceholder.typicode.com/posts");
 
-        // fetch не считает ошибкой ответы 404/500 — проверяем сами
+        // fetch не считает ошибкой ответы 404/500 - проверяем сами
         if (!response.ok) {
             throw new Error("HTTP " + response.status);
         }
@@ -117,7 +117,7 @@ loadPostsBtn.addEventListener("click", loadPosts);
 
 
 /* ============================================================
-   Задание 3. fetch — курсы валют Беларусбанка
+   Задание 3. fetch - курсы валют Беларусбанка
    https://belarusbank.by/ru/33139/forDevelopers
    ============================================================ */
 
@@ -144,7 +144,7 @@ function pair(buy, sell) {
    Поэтому пробуем по очереди:
      1) прямой запрос к API;
      2) тот же запрос через публичный CORS-прокси;
-   а если Беларусбанк недоступен — 3) официальный курс Нацбанка РБ (API с CORS). */
+   а если Беларусбанк недоступен - 3) официальный курс Нацбанка РБ (API с CORS). */
 
 const BB_API = "https://belarusbank.by/api/kursExchange?city=";
 
@@ -187,7 +187,7 @@ async function fetchBelarusbank(city) {
             }
             throw new Error("пустой ответ");
         } catch (error) {
-            // TypeError «Failed to fetch» — обычно это и есть блокировка CORS
+            // TypeError «Failed to fetch» - обычно это и есть блокировка CORS
             console.warn("Беларусбанк " + attempt.name + ": не удалось (" + error.message + ")");
         }
     }
@@ -239,20 +239,20 @@ async function loadRates() {
         });
 
         ratesTable.hidden = false;
-        ratesStatus.textContent = city + ": отделений — " + data.length +
+        ratesStatus.textContent = city + ": отделений - " + data.length +
             ". Курсы на " + data[0].kurs_date_time + " (запрос " + result.via + ")";
         ratesStatus.className = "status ok";
     } catch (error) {
         console.error("Ошибка загрузки курсов Беларусбанка:", error);
 
-        // Беларусбанк недоступен — показываем официальный курс НБ РБ
+        // Беларусбанк недоступен - показываем официальный курс НБ РБ
         try {
             const rates = await fetchNbrb();
             console.log("Официальные курсы НБ РБ:", rates);
 
             rates.forEach(function (r) {
                 addRow([
-                    r.Cur_Scale + " " + r.Cur_Abbreviation + " — " + r.Cur_Name,
+                    r.Cur_Scale + " " + r.Cur_Abbreviation + " - " + r.Cur_Name,
                     "Официальный курс: " + r.Cur_OfficialRate + " BYN",
                     "", ""
                 ]);
